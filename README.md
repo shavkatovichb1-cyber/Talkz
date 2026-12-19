@@ -48,6 +48,13 @@ npx serve .
 Then open http://localhost:3000. To test a call, open a second browser (or an incognito window), sign up as a second user and invite yourself.
 
 ### 6. Put it online (free)
+
+**Option A: GitHub Pages (already set up in this repo).** Every push to `main` publishes the site to:
+https://shavkatovichb1-cyber.github.io/Talkz/
+
+After you paste your Firebase config, add `shavkatovichb1-cyber.github.io` under **Firebase → Authentication → Settings → Authorized domains**, or Google sign-in won't work.
+
+**Option B: Firebase Hosting**
 ```
 npm install -g firebase-tools
 firebase login
