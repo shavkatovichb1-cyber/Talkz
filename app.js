@@ -49,6 +49,7 @@ const friendlyError = e => {
   if (code.includes("weak-password")) return "Password must be at least 6 characters.";
   if (code.includes("popup-closed")) return "Google sign-in was closed.";
   if (code.includes("invalid-email")) return "That email doesn't look right.";
+  if (code.includes("api-key-not-valid")) return "Sign-up isn't switched on yet. The site owner still needs to connect Firebase.";
   return e?.message || "Something went wrong. Try again.";
 };
 
