@@ -1,0 +1,31 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Public profiles: any signed-in user can see them, only the owner can change theirs.
+    match /profiles/{uid} {
+      allow read: if request.auth != null;
+      allow create, update: if request.auth != null && request.auth.uid == uid;
+    }
+
+    // Private data (emails): only the owner. You can still see everything in the Firebase console.
+    match /private/{uid} {
+      allow read, write: if request.auth != null && request.auth.uid == uid;
+    }
+
+    // Calls / invites: only the two people in the call.
+    match /calls/{callId} {
+      allow read: if request.auth != null &&
+        (request.auth.uid == resource.data.from || request.auth.uid == resource.data.to);
+      allow create: if request.auth != null && request.auth.uid == request.resource.data.from;
+      allow update: if request.auth != null &&
+        (request.auth.uid == resource.data.from || request.auth.uid == resource.data.to);
+
+      match /{side}/{candidateId} {
+        allow read, write: if request.auth != null &&
+          (request.auth.uid == get(/databases/$(database)/documents/calls/$(callId)).data.from ||
+           request.auth.uid == get(/databases/$(database)/documents/calls/$(callId)).data.to);
+      }
+    }
+  }
+}
