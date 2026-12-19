@@ -92,3 +92,10 @@ input:focus,select:focus,button:focus-visible{outline:2px solid var(--accent2);o
 .pulse{width:70px;height:70px;margin:0 auto 14px;border-radius:50%;background:var(--accent);animation:pulse 1.4s infinite}
 @keyframes pulse{0%{box-shadow:0 0 0 0 #ff5c8a88}100%{box-shadow:0 0 0 28px #ff5c8a00}}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--panel2);border:1px solid var(--line);padding:12px 20px;border-radius:12px;z-index:20;max-width:90vw}
+
+/* ---------- v2 additions ---------- */
+.card-title{margin:0 0 18px;font-size:24px}
+.net{font-size:13px;font-weight:400;color:var(--muted);padding:4px 10px;border:1px solid var(--line);border-radius:999px}
+.net.ok{color:var(--accent2);border-color:#4be3c155}
+.small-note{font-size:14px}
+.modal-box .link{margin-top:14px;font-size:14px}

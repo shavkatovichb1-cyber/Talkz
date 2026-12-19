@@ -3,19 +3,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Talkzy — video call anyone in the world</title>
+<title>Talkz — video call anyone in the world</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-<!-- ============ SIGN UP / LOG IN ============ -->
+<!-- ============ JOIN ============ -->
 <section id="auth" class="screen">
   <div class="hero">
-    <div class="logo">talk<span>zy</span></div>
+    <div class="logo">talk<span>z</span></div>
     <h1>Talk face to face with people from every country.</h1>
-    <p>No meeting links. Find someone, send an invite, and when they accept you're on a video call.</p>
+    <p>No meeting links. Find someone online, send an invite, and when they accept you're on a video call.</p>
     <div class="globe" aria-hidden="true">
       <div class="ring r1"></div><div class="ring r2"></div><div class="ring r3"></div>
       <span class="dot d1"></span><span class="dot d2"></span><span class="dot d3"></span><span class="dot d4"></span>
@@ -23,68 +23,32 @@
   </div>
 
   <div class="card">
-    <div class="tabs">
-      <button id="tab-signup" class="tab on" type="button">Sign up</button>
-      <button id="tab-login" class="tab" type="button">Log in</button>
-    </div>
-
-    <form id="signup-form">
-      <label>Your name<input id="su-name" required maxlength="40" autocomplete="name"></label>
-      <label>Email<input id="su-email" type="email" required autocomplete="email"></label>
-      <label>Password<input id="su-pass" type="password" required minlength="6" autocomplete="new-password"></label>
-      <label>Country<select id="su-country" required></select></label>
-      <label class="check"><input id="su-consent" type="checkbox" required>
-        <span>I agree that Talkzy saves my email to run my account, as described in the <a href="privacy.html" target="_blank">privacy policy</a>.</span></label>
-      <button class="primary" type="submit">Create account</button>
+    <h2 class="card-title">Join Talkz</h2>
+    <form id="join-form">
+      <label>Your name<input id="j-name" required maxlength="30" autocomplete="nickname" placeholder="What should people call you?"></label>
+      <label>Country<select id="j-country" required></select></label>
+      <label class="check"><input id="j-rules" type="checkbox" required>
+        <span>I'll be kind, and I won't share private info (address, school, passwords) with people I don't know. <a href="privacy.html" target="_blank">Privacy &amp; safety</a></span></label>
+      <button class="primary" type="submit">Join and go online</button>
     </form>
-
-    <form id="login-form" hidden>
-      <label>Email<input id="li-email" type="email" required autocomplete="email"></label>
-      <label>Password<input id="li-pass" type="password" required autocomplete="current-password"></label>
-      <button class="primary" type="submit">Log in</button>
-      <button id="forgot" class="link" type="button">Forgot password?</button>
-    </form>
-
-    <div class="or"><span>or</span></div>
-    <button id="google-btn" class="google" type="button">
-      <svg width="18" height="18" viewBox="0 0 48 48"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>
-      Continue with Google
-    </button>
     <p id="auth-msg" class="msg" role="alert"></p>
-  </div>
-</section>
-
-<!-- ============ FINISH PROFILE (after Google) ============ -->
-<section id="setup" class="screen" hidden>
-  <div class="card narrow">
-    <h2>One last step</h2>
-    <form id="setup-form">
-      <label>Your name<input id="st-name" required maxlength="40"></label>
-      <label>Country<select id="st-country" required></select></label>
-      <label class="check"><input id="st-consent" type="checkbox" required>
-        <span>I agree that Talkzy saves my email to run my account, as described in the <a href="privacy.html" target="_blank">privacy policy</a>.</span></label>
-      <button class="primary" type="submit">Start talking</button>
-    </form>
   </div>
 </section>
 
 <!-- ============ MAIN APP ============ -->
 <section id="app" class="screen" hidden>
   <header class="top">
-    <div class="logo small">talk<span>zy</span></div>
-    <div class="me"><span id="me-flag"></span><span id="me-name"></span>
-      <button id="logout" class="ghost" type="button">Log out</button></div>
+    <div class="logo small">talk<span>z</span></div>
+    <div class="me"><span id="net" class="net">Connecting…</span><span id="me-flag"></span><span id="me-name"></span>
+      <button id="logout" class="ghost" type="button">Leave</button></div>
   </header>
 
   <div class="layout">
     <aside class="people">
       <div class="people-head">
-        <h2>People <small id="online-count"></small></h2>
+        <h2>Online now <small id="online-count"></small></h2>
         <input id="search" type="search" placeholder="Search by name">
-        <div class="filters">
-          <select id="country-filter"><option value="">All countries</option></select>
-          <label class="check small"><input id="online-only" type="checkbox" checked> Online now</label>
-        </div>
+        <select id="country-filter"></select>
       </div>
       <ul id="people-list"></ul>
     </aside>
@@ -93,6 +57,7 @@
       <div id="welcome" class="welcome">
         <h2>Pick someone and send an invite</h2>
         <p>When they accept, the call starts here. Allow camera and microphone when your browser asks.</p>
+        <p class="muted small-note">Tip: to test, open this site in a second browser or on your phone and invite yourself.</p>
       </div>
 
       <div id="call" class="call" hidden>
@@ -119,6 +84,7 @@
       <button id="in-decline" class="ghost" type="button">Decline</button>
       <button id="in-accept" class="primary" type="button">Accept</button>
     </div>
+    <button id="in-block" class="link" type="button">Block this person</button>
   </div>
 </div>
 
@@ -134,6 +100,7 @@
 
 <div id="toast" class="toast" hidden></div>
 
+<script src="https://cdn.jsdelivr.net/npm/mqtt@5.10.1/dist/mqtt.min.js"></script>
 <script type="module" src="app.js"></script>
 </body>
 </html>
